@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte Anniversaire Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .card {
+    width: 680px;
+    min-height: 960px;
+    background: linear-gradient(160deg, #0a0a0a 0%, #111827 40%, #0a0a0a 100%);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(212,175,55,0.08), 0 40px 80px rgba(0,0,0,0.8);
+    animation: cardReveal 1s ease both;
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    opacity: 0.5;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner.tl { top: 16px; left: 16px; }
+  .corner.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+  .corner.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+  .corner.br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+  /* Gold shimmer line top */
+  .shimmer-top {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #D4AF37, #F5E27A, #D4AF37, transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .inner {
+    padding: 50px 60px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    pointer-events: none;
+  }
+  @keyframes float {
+    0% { transform: translateY(100%) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-120px) rotate(720deg); opacity: 0; }
+  }
+
+  /* Subtitle label */
+  .label {
+    display: inline-block;
+    border: 1px solid rgba(212,175,55,0.4);
+    color: #D4AF37;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    margin-bottom: 36px;
+    font-family: 'Cormorant Garamond', serif;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Main heading */
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.3s both;
+  }
+
+  .headline span {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5E27A 40%, #C9941A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+
+  .year {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212,175,55,0.2);
+    line-height: 1;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.35s both;
+  }
+
+  /* Gold divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0;
+    animation: fadeUp 0.8s 0.4s both;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5));
+  }
+  .divider-line.right {
+    background: linear-gradient(270deg, transparent, rgba(212,175,55,0.5));
+  }
+  .divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: #D4AF37;
+    transform: rotate(45deg);
+  }
+
+  /* Dedication */
+  .dedication {
+    font-size: 22px;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s 0.5s both;
+  }
+
+  .dedication strong {
+    color: #D4AF37;
+    font-style: normal;
+  }
+
+  /* Qualities grid */
+  .qualities {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.6s both;
+  }
+
+  .quality {
+    background: rgba(212,175,55,0.05);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 2px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .quality:hover { background: rgba(212,175,55,0.1); }
+  .quality .q-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+  .quality .q-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #D4AF37;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Main message */
+  .message-box {
+    background: rgba(212,175,55,0.04);
+    border-left: 3px solid #D4AF37;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s 0.7s both;
+  }
+
+  .message-box p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.9;
+    font-style: italic;
+  }
+
+  .message-box strong { color: #F5E27A; font-style: normal; }
+
+  /* Signature */
+  .signature-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    animation: fadeUp 0.8s 0.8s both;
+  }
+
+  .from-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+  }
+
+  .sig-line {
+    width: 160px;
+    height: 1px;
+    background: rgba(212,175,55,0.4);
+    margin-top: 8px;
+  }
+
+  .date-badge {
+    text-align: right;
+  }
+
+  .date-badge .date-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(212,175,55,0.15);
+    line-height: 1;
+  }
+  .date-badge .date-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #D4AF37;
+    text-transform: uppercase;
+  }
+
+  .shimmer-bottom {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #D4AF37, #F5E27A, #D4AF37, transparent);
+    animation: shimmer 3s 1.5s ease-in-out infinite;
+  }
+
+  /* Big bg text */
+  .bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 220px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212,175,55,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: -10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="shimmer-top"></div>
+
+  <!-- Background decorative text -->
+  <div class="bg-text">BON ANNIVERSAIRE</div>
+
+  <!-- Corner ornaments -->
+  <div class="corner tl">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 40 M4 4 L40 4" stroke="#D4AF37" stroke-width="1"/>
+      <path d="M4 4 L20 20" stroke="#D4AF37" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="4" cy="4" r="2" fill="#D4AF37"/>
+      <circle cx="40" cy="4" r="1" fill="#D4AF37" opacity="0.5"/>
+      <circle cx="4" cy="40" r="1" fill="#D4AF37" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="corner tr">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 40 M4 4 L40 4" stroke="#D4AF37" stroke-width="1"/>
+      <circle cx="4" cy="4" r="2" fill="#D4AF37"/>
+    </svg>
+  </div>
+  <div class="corner bl">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 40 M4 4 L40 4" stroke="#D4AF37" stroke-width="1"/>
+      <circle cx="4" cy="4" r="2" fill="#D4AF37"/>
+    </svg>
+  </div>
+  <div class="corner br">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 40 M4 4 L40 4" stroke="#D4AF37" stroke-width="1"/>
+      <circle cx="4" cy="4" r="2" fill="#D4AF37"/>
+    </svg>
+  </div>
+
+  <div class="inner">
+    <!-- Label -->
+    <div class="label">✦ Édition Prestige ✦ Carte Personnalisée ✦</div>
+
+    <!-- Main title -->
+    <div class="headline">
+      BON<br>
+      <span>ANNI-<br>VERSAIRE</span>
+    </div>
+
+    <div class="year">26</div>
+
+    <!-- Divider -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-diamond" style="opacity:0.5; transform:rotate(45deg) scale(0.6)"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- Dedication -->
+    <p class="dedication">
+      À mon ami, l'homme aux mille qualités —<br>
+      <strong>bosseur de feu 🔥, serviable comme nul autre 🤝,<br>
+      attentionné dans chaque détail ❤️</strong>
+    </p>
+
+    <!-- Qualities -->
+    <div class="qualities">
+      <div class="quality">
+        <span class="q-icon">🔥</span>
+        <span class="q-label">Bosseur</span>
+      </div>
+      <div class="quality">
+        <span class="q-icon">🤝</span>
+        <span class="q-label">Serviable</span>
+      </div>
+      <div class="quality">
+        <span class="q-icon">❤️</span>
+        <span class="q-label">Attentionné</span>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="message-box">
+      <p>
+        En ce jour si spécial, je veux que tu saches que ta présence dans ma vie est
+        <strong>un cadeau inestimable</strong>. Tu donnes sans compter,
+        tu travailles sans relâche et tu prends soin des autres avec une
+        <strong>générosité rare</strong>.<br><br>
+        Que cette nouvelle année t'apporte tout ce que tu mérites —
+        <strong>la santé, la réussite et une joie immense 🌟</strong>.
+        Tu le mérites plus que quiconque.
+      </p>
+    </div>
+
+    <!-- Signature -->
+    <div class="signature-area">
+      <div>
+        <div class="from-label">Avec toute mon amitié</div>
+        <div style="font-size:20px; color:rgba(255,255,255,0.6); font-style:italic;">Ton meilleur ami 🙏</div>
+        <div class="sig-line"></div>
+      </div>
+      <div class="date-badge">
+        <div class="date-num">2026</div>
+        <div class="date-text">✦ Aujourd'hui ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shimmer-bottom"></div>
+</div>
+
+<script>
+  // Floating gold particles
+  const card = document.querySelector('.card');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      background: ${Math.random() > 0.5 ? '#D4AF37' : '#F5E27A'};
+      left: ${Math.random() * 100}%;
+      bottom: -20px;
+      opacity: ${Math.random() * 0.6 + 0.2};
+      animation-duration: ${Math.random() * 8 + 6}s;
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    card.appendChild(p);
+  }
+</script>
+</body>
+</html>
